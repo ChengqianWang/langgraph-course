@@ -2,12 +2,12 @@ from chromadb.utils import embedding_functions
 from dotenv import load_dotenv
 from langchain.agents.agent_toolkits import vectorstore
 from langchain.text_splitter import RecursiveCharacterTextSplitter
-from langchain_community.document_loaders import WebBaseLoader
 from langchain_chroma import Chroma
+from langchain_community.document_loaders import WebBaseLoader
 from langchain_openai import OpenAIEmbeddings
 
 load_dotenv()
-urls= [
+urls = [
     "https://lilianweng.github.io/posts/2023-06-23-agent/",
     "https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/",
     "https://lilianweng.github.io/posts/2023-10-25-adv-attack-llm/",
@@ -34,4 +34,3 @@ retriever = Chroma(
     persist_directory="./.chroma",
     embedding_function=OpenAIEmbeddings(),
 ).as_retriever()
-    
